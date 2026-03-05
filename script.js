@@ -23,7 +23,7 @@
  * URL base del backend desplegado en Render.
  * Todas las peticiones API se dirigen a esta dirección.
  */
-const API_URL = 'https://backend-control-operarios.onrender.com';
+const API_URL = 'https://empuvilla-backend.onrender.com';
 
 /**
  * Mapa de operarios asignados a cada planta.

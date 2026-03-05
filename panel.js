@@ -25,7 +25,7 @@
  * URL base del backend desplegado en Render.
  * Todas las peticiones fetch() apuntan a esta URL.
  */
-const API_URL = 'https://backend-control-operarios.onrender.com';
+const API_URL = 'https://empuvilla-backend.onrender.com';
 
 /**
  * Credenciales de acceso al panel administrativo.
