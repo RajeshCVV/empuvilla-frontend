@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Panel Administrativo - EMPUVILLA S.A. E.S.P.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Panel administrativo de reportes, permisos y liquidación de operarios - EMPUVILLA" />
+
+  <!-- ============================================= -->
+  <!-- TIPOGRAFÍA MODERNA - Google Fonts (Inter)     -->
+  <!-- ============================================= -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ============================================= */
+    /* RESET Y VARIABLES GLOBALES                    */
+    /* ============================================= */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Paleta oscura principal */
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #111827;
+      --bg-card: #1a1f35;
+      --bg-elevated: #1f2937;
+      --bg-input: #0f1629;
+
+      /* Bordes */
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-medium: rgba(148, 163, 184, 0.2);
+      --border-accent: rgba(59, 130, 246, 0.4);
+
+      /* Textos */
+      --text-primary: #e5e7eb;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --text-accent: #60a5fa;
+
+      /* Colores de acción */
+      --blue-500: #3b82f6;
+      --blue-600: #2563eb;
+      --blue-700: #1d4ed8;
+      --green-500: #22c55e;
+      --green-600: #16a34a;
+      --green-bg: rgba(34, 197, 94, 0.1);
+      --red-500: #ef4444;
+      --red-600: #dc2626;
+      --red-700: #b91c1c;
+      --orange-500: #f97316;
+      --purple-400: #a78bfa;
+      --purple-500: #8b5cf6;
+      --yellow-400: #fbbf24;
+
+      /* Sombras */
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+      --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.5);
+      --shadow-glow-blue: 0 0 30px rgba(59, 130, 246, 0.08);
+
+      /* Bordes redondeados */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 20px;
+      --radius-pill: 999px;
+
+      /* Transiciones */
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.3s ease;
+    }
+
+    /* ============================================= */
+    /* CUERPO Y FONDO                                */
+    /* ============================================= */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    /* ============================================= */
+    /* CONTENEDOR PRINCIPAL                          */
+    /* ============================================= */
+    .contenedor {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-xl);
+      padding: 0;
+      box-shadow: var(--shadow-xl);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ============================================= */
+    /* ENCABEZADO DEL PANEL                          */
+    /* ============================================= */
+    .header-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, #111827 0%, #0a0e1a 50%, #111827 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Efecto de brillo sutil en el header */
+    .header-panel::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue-500), transparent);
+      opacity: 0.4;
+    }
+
+    .header-text h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 6px 0 8px;
+      color: #fff;
+    }
+
+    .header-text .subtitulo {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Badge de empresa */
+    .badge-empresa {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid var(--border-accent);
+      color: var(--text-accent);
+    }
+
+    /* Wrapper del logo */
+    .logo-wrapper {
+      flex-shrink: 0;
+      padding: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 0, rgba(59, 130, 246, 0.15), transparent 60%);
+      border: 1px solid var(--border-medium);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.9), 0 8px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .logo-empuvilla {
+      display: block;
+      height: 80px;
+      width: auto;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+    }
+
+    /* ============================================= */
+    /* CONTENIDO DEL PANEL (con padding)             */
+    /* ============================================= */
+    .panel-body {
+      padding: 24px 28px;
+    }
+
+    /* ============================================= */
+    /* SECCIONES                                     */
+    /* ============================================= */
+    .seccion {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 17px;
+      color: var(--text-accent);
+      margin-bottom: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3 {
+      font-size: 15px;
+      color: var(--text-accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    /* ============================================= -->
+    /* FORMULARIOS - Labels, inputs, selects          */
+    /* ============================================= */
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 14px;
+      margin-top: 4px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-medium);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+      line-height: 1.5;
+    }
+
+    /* ============================================= */
+    /* BOTONES                                       */
+    /* ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-weight: 600;
+      font-size: 13px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    /* Botón primario (azul) */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-500), var(--blue-700));
+      color: white;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Botón de peligro (rojo) */
+    .btn-danger {
+      background: linear-gradient(135deg, var(--red-600), var(--red-700));
+      color: white;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.25);
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Botón secundario (gris) */
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-medium);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card);
+      border-color: var(--text-accent);
+    }
+
+    /* Botón de éxito (verde - exportar Excel) */
+    .btn-success {
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      color: white;
+      box-shadow: 0 2px 8px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-success:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4);
+    }
+
+    /* Botón pequeño (para acciones en tablas) */
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Grupo de botones en línea */
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ============================================= */
+    /* TARJETAS DE CONTENIDO                         */
+    /* ============================================= */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    /* ============================================= */
+    /* GRID DE MÉTRICAS (tarjetas de resumen)        */
+    /* ============================================= */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric-card {
+      background: var(--bg-elevated);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--border-subtle);
+      transition: border-color var(--transition-fast);
+    }
+
+    .metric-card:hover {
+      border-color: var(--border-accent);
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .metric-value.accent {
+      color: var(--text-accent);
+    }
+
+    .metric-value.success {
+      color: var(--green-500);
+    }
+
+    .metric-value.warning {
+      color: var(--yellow-400);
+    }
+
+    .metric-value.purple {
+      color: var(--purple-400);
+    }
+
+    /* ============================================= */
+    /* FILA DE ACCIÓN PARA PAGOS                     */
+    /* ============================================= */
+    .pago-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      background: var(--bg-primary);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+      font-size: 13px;
+      border: 1px solid var(--border-subtle);
+      transition: border-color var(--transition-fast);
+    }
+
+    .pago-row:hover {
+      border-color: var(--border-accent);
+    }
+
+    .pago-total {
+      background: linear-gradient(135deg, var(--green-500), var(--green-600));
+      border: none;
+      color: #052e16;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 16px;
+      margin-top: 8px;
+    }
+
+    .pago-total:hover {
+      border-color: transparent;
+    }
+
+    .pago-valor {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .pago-valor.azul {
+      color: #93c5fd;
+    }
+
+    .pago-valor.amarillo {
+      color: var(--yellow-400);
+    }
+
+    .pago-valor.morado {
+      color: var(--purple-400);
+    }
+
+    /* ============================================= */
+    /* TABLAS ESTILIZADAS                            */
+    /* ============================================= */
+    .tabla-wrapper {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: var(--bg-primary);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      position: sticky;
+      top: 0;
+    }
+
+    /* Filas zebra (alternas) */
+    tbody tr:nth-child(even) {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Hover en filas */
+    tbody tr {
+      transition: background-color var(--transition-fast);
+    }
+
+    tbody tr:hover {
+      background: rgba(59, 130, 246, 0.05);
+    }
+
+    /* ============================================= */
+    /* MENSAJES DE ESTADO                            */
+    /* ============================================= */
+    .resultado {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .resultado.ok {
+      color: var(--green-500);
+    }
+
+    .resultado.error {
+      color: var(--orange-500);
+    }
+
+    /* ============================================= */
+    /* CLASE OCULTO                                  */
+    /* ============================================= */
+    .oculto {
+      display: none !important;
+    }
+
+    /* ============================================= -->
+    /* LOGIN - Centrado con tarjeta elegante           */
+    /* ============================================= */
+    .login-card {
+      max-width: 400px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .login-card h2 {
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .login-card .subtitulo-login {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .login-card .btn-primary {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      font-size: 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ============================================= -->
+    /* FOOTER                                         */
+    /* ============================================= */
+    .footer {
+      text-align: center;
+      padding: 20px 28px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* ============================================= -->
+    /* RESPONSIVE                                     */
+    /* ============================================= */
+    @media (max-width: 768px) {
+      body {
+        padding: 12px;
+      }
+
+      .header-panel {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        padding: 20px;
+      }
+
+      .logo-wrapper {
+        align-self: flex-end;
+      }
+
+      .header-text h1 {
+        font-size: 18px;
+      }
+
+      .panel-body {
+        padding: 16px 20px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .pago-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Preferencia de movimiento reducido */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- ============================================= -->
+  <!-- CONTENEDOR PRINCIPAL DEL PANEL                -->
+  <!-- ============================================= -->
+  <div class="contenedor">
+
+    <!-- ENCABEZADO con logo y título -->
+    <header class="header-panel">
+      <div class="header-text">
+        <span class="badge-empresa">EMPRESAS PÚBLICAS · EMPUVILLA S.A. E.S.P.</span>
+        <h1>Panel Administrativo</h1>
+        <p class="subtitulo">Consulta de horas, gestión de permisos y cálculo de pagos.</p>
+      </div>
+
+      <div class="logo-wrapper">
+        <img src="logo.png" alt="Logo EMPUVILLA" class="logo-empuvilla">
+      </div>
+    </header>
+
+    <!-- CUERPO DEL PANEL -->
+    <div class="panel-body">
+
+      <!-- ========================================= -->
+      <!-- SECCIÓN: LOGIN                            -->
+      <!-- ========================================= -->
+      <div id="seccionLogin" class="seccion">
+        <div class="login-card">
+          <h2>🔐 Ingreso al Panel</h2>
+          <p class="subtitulo-login">Ingresa tus credenciales para acceder al sistema</p>
+
+          <label for="usuario">Usuario</label>
+          <input type="text" id="usuario" placeholder="Ingresa tu usuario" autocomplete="username">
+
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" placeholder="Ingresa tu contraseña" autocomplete="current-password">
+
+          <button id="btnLogin" class="btn btn-primary">Ingresar</button>
+          <p id="mensajeLogin" class="resultado"></p>
+        </div>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- SECCIÓN: REPORTES DE HORAS                -->
+      <!-- ========================================= -->
+      <div id="seccionReporte" class="seccion oculto">
+
+        <!-- Botones de navegación -->
+        <div class="btn-group">
+          <button id="btnMostrarPermisos" class="btn btn-secondary">📋 Gestionar Permisos</button>
+        </div>
+
+        <h2>📊 Consulta de horas por operario</h2>
+
+        <!-- Filtros de reporte -->
+        <div class="card">
+          <label for="plantaReporte">Planta</label>
+          <select id="plantaReporte">
+            <option value="">Seleccione...</option>
+            <option value="PTAP">PTAP</option>
+            <option value="PTAR">PTAR</option>
+          </select>
+
+          <label for="operarioReporte">Operario</label>
+          <select id="operarioReporte">
+            <option value="">Primero selecciona planta...</option>
+          </select>
+
+          <label for="fechaDesde">Desde</label>
+          <input type="date" id="fechaDesde">
+
+          <label for="fechaHasta">Hasta</label>
+          <input type="date" id="fechaHasta">
+
+          <!-- Botones de acción -->
+          <div class="btn-group" style="margin-top: 16px;">
+            <button id="btnConsultar" class="btn btn-primary">📊 Consultar</button>
+            <button id="btnEliminar" class="btn btn-danger btn-sm">🗑️ Eliminar registros</button>
+          </div>
+        </div>
+
+        <!-- Resultados del reporte (se llenan dinámicamente) -->
+        <div id="resumen" class="resultado"></div>
+        <div id="tablaDetalle"></div>
+      </div>
+
+      <!-- ========================================= -->
+      <!-- SECCIÓN: GESTIÓN DE PERMISOS              -->
+      <!-- ========================================= -->
+      <div id="seccionPermisos" class="seccion oculto">
+
+        <div class="btn-group">
+          <button
+            onclick="document.getElementById('seccionPermisos').classList.add('oculto'); document.getElementById('seccionReporte').classList.remove('oculto');"
+            class="btn btn-secondary">
+            ← Volver a Reportes
+          </button>
+        </div>
+
+        <h2>📋 Gestión de Permisos</h2>
+
+        <!-- Formulario para registrar nuevo permiso -->
+        <div class="card">
+          <h3>Registrar nuevo permiso</h3>
+
+          <label for="plantaPermiso">Planta</label>
+          <select id="plantaPermiso">
+            <option value="">Seleccione...</option>
+            <option value="PTAP">PTAP</option>
+            <option value="PTAR">PTAR</option>
+          </select>
+
+          <label for="operarioPermiso">Operario</label>
+          <select id="operarioPermiso">
+            <option value="">Primero selecciona planta...</option>
+          </select>
+
+          <label for="fechaPermiso">Fecha del permiso</label>
+          <input type="date" id="fechaPermiso">
+
+          <label for="horasPermiso">Horas de permiso</label>
+          <input type="number" id="horasPermiso" step="0.5" min="0.5" placeholder="Ej: 2.5">
+
+          <label for="motivoPermiso">Motivo del permiso</label>
+          <textarea id="motivoPermiso" placeholder="Describe el motivo del permiso (médico, personal, etc.)"></textarea>
+
+          <button id="btnRegistrarPermiso" class="btn btn-primary" style="margin-top: 16px;">Registrar Permiso</button>
+          <p id="mensajePermiso" class="resultado"></p>
+        </div>
+
+        <!-- Lista de permisos del mes actual -->
+        <div class="card">
+          <h3>Permisos del mes actual</h3>
+          <div id="listaPermisos">
+            <p style="color: var(--text-muted);">Selecciona un operario para ver sus permisos.</p>
+          </div>
+        </div>
+      </div>
+
+    </div> <!-- fin .panel-body -->
+
+    <!-- FOOTER -->
+    <div class="footer">
+      Panel interno · Derechos de creación Multivela Studio &amp; Rajesh Studio
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- LIBRERÍAS EXTERNAS                            -->
+  <!-- ============================================= -->
+  <!-- ExcelJS: generación de archivos Excel con estilos -->
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+  <!-- FileSaver: descarga de archivos generados en el navegador -->
+  <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+
+  <!-- Lógica del panel administrativo -->
+  <script src="panel.js"></script>
+</body>
+
+</html>
